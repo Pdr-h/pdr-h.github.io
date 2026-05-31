@@ -4,125 +4,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedro Santos | Portfólio GitHub</title>
+<title>Pedro Santos | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:Arial, Helvetica, sans-serif;
-    }
 
-    body{
-        background:#0d1117;
-        color:#fff;
-        padding:40px;
-    }
+:root{
+    --bg:#0D1117;
+    --card:#161B22;
+    --border:#30363D;
+    --text:#F0F6FC;
+    --muted:#8B949E;
+    --accent:#58A6FF;
+}
 
-    .container{
-        max-width:1200px;
-        margin:auto;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-    .perfil{
-        text-align:center;
-        margin-bottom:50px;
-    }
+html{
+    scroll-behavior:smooth;
+}
 
-    .perfil img{
-        width:140px;
-        border-radius:50%;
-        margin-bottom:15px;
-    }
+body{
+    background:var(--bg);
+    color:var(--text);
+}
 
-    h1{
-        margin-bottom:10px;
-    }
+.container{
+    display:flex;
+    min-height:100vh;
+}
 
-    .repos{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-        gap:20px;
-    }
+.sidebar{
+    width:320px;
+    background:#0b0f14;
+    border-right:1px solid var(--border);
+    position:fixed;
+    height:100vh;
+    padding:40px 25px;
+}
 
-    .repo{
-        background:#161b22;
-        padding:20px;
-        border-radius:12px;
-        transition:.2s;
-    }
+.avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    display:block;
+    margin:auto;
+    border:4px solid var(--accent);
+}
 
-    .repo:hover{
-        transform:translateY(-5px);
-    }
+.nome{
+    text-align:center;
+    margin-top:20px;
+    font-size:28px;
+    font-weight:700;
+}
 
-    .repo a{
-        color:#58a6ff;
-        text-decoration:none;
-        font-size:20px;
-        font-weight:bold;
-    }
+.cargo{
+    text-align:center;
+    color:var(--muted);
+}
 
-    .repo p{
-        margin-top:10px;
-        color:#c9d1d9;
-    }
+.menu{
+    margin-top:40px;
+}
 
-    .stats{
-        margin-top:10px;
-        font-size:14px;
-        color:#8b949e;
-    }
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    transition:.2s;
+}
+
+.menu a:hover{
+    background:var(--accent);
+}
+
+.social{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+}
+
+.social a{
+    flex:1;
+    text-align:center;
+    background:var(--card);
+    padding:10px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+}
+
+.main{
+    margin-left:320px;
+    width:100%;
+    padding:50px;
+}
+
+.section{
+    margin-bottom:80px;
+}
+
+.section h2{
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+.hero{
+    min-height:70vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:60px;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.hero p{
+    max-width:700px;
+    margin-top:20px;
+    color:var(--muted);
+}
+
+.tech-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:15px;
+}
+
+.tech{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    transition:.2s;
+}
+
+.tech:hover{
+    transform:translateY(-5px);
+}
+
+.repo-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.repo{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    transition:.2s;
+}
+
+.repo:hover{
+    transform:translateY(-6px);
+}
+
+.repo a{
+    text-decoration:none;
+    color:var(--accent);
+    font-size:20px;
+    font-weight:600;
+}
+
+.repo p{
+    margin-top:10px;
+    color:var(--muted);
+}
+
+.stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.stats img{
+    max-width:100%;
+    border-radius:12px;
+}
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:30px;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+.container{
+    flex-direction:column;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-    <div class="perfil">
-        <img src="https://github.com/Pdr-h.png" alt="Perfil">
-        <h1>Pedro Santos</h1>
-        <p>Desenvolvedor | Ciência da Computação</p>
-    </div>
+    <aside class="sidebar">
 
-    <div class="repos" id="repos"></div>
+        <img src="https://github.com/Pdr-h.png" class="avatar">
+
+        <div class="nome">Pedro Santos</div>
+        <div class="cargo">Ciência da Computação</div>
+
+        <nav class="menu">
+            <a href="#sobre">Sobre</a>
+            <a href="#skills">Tecnologias</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#github">GitHub</a>
+        </nav>
+
+        <div class="social">
+            <a href="https://github.com/Pdr-h" target="_blank">GitHub</a>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <section class="hero">
+            <h1>Olá, eu sou <span>Pedro Santos</span></h1>
+
+            <p>
+                Estudante de Ciência da Computação e Técnico em
+                Desenvolvimento de Software.
+                Desenvolvo aplicações web, APIs REST, sistemas backend,
+                soluções com Docker e projetos voltados para arquitetura
+                de software.
+            </p>
+        </section>
+
+        <section id="sobre" class="section">
+
+            <h2>Sobre Mim</h2>
+
+            <p>
+                Atualmente curso Ciência da Computação e busco aprimorar
+                minhas habilidades em desenvolvimento backend, arquitetura
+                de sistemas, bancos de dados e conteinerização.
+
+                Tenho experiência com Java, Spring Boot, Node.js,
+                FastAPI, SQLite, Docker e desenvolvimento web moderno.
+            </p>
+
+        </section>
+
+        <section id="skills" class="section">
+
+            <h2>Tecnologias</h2>
+
+            <div class="tech-grid">
+
+                <div class="tech">HTML5</div>
+                <div class="tech">CSS3</div>
+                <div class="tech">JavaScript</div>
+                <div class="tech">TypeScript</div>
+                <div class="tech">Java</div>
+                <div class="tech">Kotlin</div>
+                <div class="tech">Node.js</div>
+                <div class="tech">Spring Boot</div>
+                <div class="tech">FastAPI</div>
+                <div class="tech">SQLite</div>
+                <div class="tech">Docker</div>
+                <div class="tech">Git</div>
+
+            </div>
+
+        </section>
+
+        <section id="projetos" class="section">
+
+            <h2>Projetos</h2>
+
+            <div id="repos" class="repo-grid"></div>
+
+        </section>
+
+        <section id="github" class="section">
+
+            <h2>Estatísticas</h2>
+
+            <div class="stats">
+
+                <img
+                src="https://github-readme-stats.vercel.app/api?username=Pdr-h&show_icons=true&theme=github_dark">
+
+                <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pdr-h&layout=compact&theme=github_dark">
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Pedro Santos
+        </footer>
+
+    </main>
 
 </div>
 
 <script>
+
 async function carregarRepos(){
+
     const response = await fetch(
-        "https://api.github.com/users/Pdr-h/repos?sort=updated"
+        'https://api.github.com/users/Pdr-h/repos?sort=updated&per_page=100'
     );
 
     const repos = await response.json();
 
-    const container = document.getElementById("repos");
+    const container = document.getElementById('repos');
 
-    repos.forEach(repo => {
-        const card = document.createElement("div");
+    repos
+        .filter(repo => !repo.fork)
+        .forEach(repo => {
 
-        card.className = "repo";
+            const card = document.createElement('div');
 
-        card.innerHTML = `
-            <a href="${repo.html_url}" target="_blank">
-                ${repo.name}
-            </a>
+            card.className = 'repo';
 
-            <p>${repo.description || "Sem descrição"}</p>
+            card.innerHTML = `
+                <a href="${repo.html_url}" target="_blank">
+                    ${repo.name}
+                </a>
 
-            <div class="stats">
-                ⭐ ${repo.stargazers_count}
-                • 🍴 ${repo.forks_count}
-            </div>
-        `;
+                <p>
+                    ${repo.description || 'Projeto sem descrição'}
+                </p>
 
-        container.appendChild(card);
-    });
+                <p style="margin-top:15px;">
+                    ⭐ ${repo.stargazers_count}
+                    &nbsp;&nbsp;
+                    🍴 ${repo.forks_count}
+                </p>
+            `;
+
+            container.appendChild(card);
+        });
 }
 
 carregarRepos();
+
 </script>
 
 </body>
